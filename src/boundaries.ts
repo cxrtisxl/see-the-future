@@ -3,7 +3,7 @@ export const GRID_SIZE = 60
 export const balance = {
     min: 0,
     max: 500000,
-    step: 10000//250
+    step: 5000
 }
 
 export const users = {

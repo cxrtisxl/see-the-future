@@ -19,12 +19,12 @@ import {
 import {heatmap, mapRange} from "@/helpers.ts";
 
 export default function App() {
-  const [initialBalance, setInitialBalance] = useState(0);
-  const [initialUsers, setInitialUsers] = useState(10);
-  const [price, setPrice] = useState(10);
+  const [initialBalance, setInitialBalance] = useState(50000);
+  const [initialUsers, setInitialUsers] = useState(0);
+  const [price, setPrice] = useState(20);
   const [simMonths, setSimMonths] = useState(12);
   const [targetMRR, setTargetMRR] = useState(5000);
-  const [marketingSpends, setMarketingSpends] = useState(1);
+  const [marketingSpends, setMarketingSpends] = useState(0.3);
 
   const space = useMemo(
       () => solveCacChurn(
@@ -47,11 +47,10 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="mt-5 min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-3xl px-6 py-5">
-        <section className="mt-10">
+        <section>
           <div className="space-y-4">
-
             {/* ROW - balance, users */}
             <div className="flex gap-12">
               <div className="flex-1 space-y-3">
@@ -216,6 +215,11 @@ export default function App() {
             <div className="pl-2 pt-2 flex-1 text-xl">Churn Rate →</div>
           </div>
         </section>
+        <div className="mt-5 w-full text-center text-muted-foreground">
+          By <a className="underline" href="https://cxrtisxl.com" target="_blank">cxrtisxl</a>
+          <br/>
+          For the curious
+        </div>
       </div>
     </div>
   );
